@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resham | Track Your Order</title>
+  <link rel="icon" type="image/png" href="../Images/Favicon.png">
+  <link rel="icon" type="image/png" href="../Images/web-app-manifest-192x192.png">
+  <link rel="stylesheet" href="../CSS/Track_Order.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <header>
+    <a href="Index.html" class="logo-section">
+                <span class="logo-text">RE<span>SHAM</span></span>
+            </a>
+  </header>
+
+  <div class="container">
+    <h1><b>Track Your Order</b></h1>
+
+    <input
+      type="text"
+      class="track-input"
+      placeholder="Type in your order or tracking number"
+    />
+
+    <button class="track-btn" onclick="trackOrder()">Track Order</button>
+
+    <!-- Result Section -->
+    <div class="track-result" id="trackResult" style="margin-top: 40px; display: none;">
+      <h3>Order Status:</h3>
+      <ul id="statusList"></ul>
+    </div>
+  </div>
+
+  <footer>
+    <a href="Index.html" class="logo-section">
+                <span class="logo-text">RE<span>SHAM</span></span>
+            </a>
+    Copyright © 2026 Weaves Corporation Limited (Formerly Khaadi Corporation Limited). All Rights Reserved.
+  </footer>
+
+<div id="cookie-banner">
+  This website uses cookies to improve your experience.
+  <button onclick="acceptCookies()">Accept</button>
+</div>
+
+  <script>
+    // Mock tracking data (replace with backend API call)
+    const mockTrackingData = {
+      "12345": ["Order Placed", "Processed", "Shipped", "Out for Delivery", "Delivered"],
+      "54321": ["Order Placed", "Processed", "Shipped"]
+    };
+
+    function trackOrder(){
+      const value = document.querySelector('.track-input').value.trim();
+      const resultDiv = document.getElementById('trackResult');
+      const statusList = document.getElementById('statusList');
+
+      if(!value){
+        alert('Please enter your order or tracking number');
+        return;
+      }
+
+      // Clear previous results
+      statusList.innerHTML = "";
+      resultDiv.style.display = "none";
+
+      // Fetch tracking info (mocked here)
+      const statusArray = mockTrackingData[value];
+
+      if(!statusArray){
+        alert('No order found with this tracking number');
+        return;
+      }
+
+      // Show result section
+      resultDiv.style.display = "block";
+
+      // Populate status list
+      statusArray.forEach((status, index) => {
+        const li = document.createElement('li');
+        li.textContent = `${index + 1}. ${status}`;
+        statusList.appendChild(li);
+      });
+    }
+  </script>
+  <script>
+    function acceptCookies(){
+  document.cookie = "userAcceptedCookies=true; max-age=31536000; path=/";
+  document.getElementById("cookie-banner").style.display = "none";
+}
+  </script>
+</body>
+</html>

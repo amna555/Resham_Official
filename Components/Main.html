@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/png" href="../Images/Favicon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resham</title>
+    <link rel="stylesheet" href="../CSS/Main.css">
+</head>
+<body>
+    <div class="main-container">
+    <!-- Background image -->
+    <div class="overlay">
+        <img src="../Images/splash-img-desktop.jpg">
+    </div>
+
+    <!-- Logo -->
+    <div class="logo">
+      <h1><span>RE</span>SHAM</h1>
+    </div>
+
+    <!-- Country selector -->
+    <div class="country-box">
+      <h3>Select Your Country</h3>
+      <ul>
+        <li onclick="openCountry('index.html')">
+            <img src="https://flagcdn.com/w20/pk.png" alt=""> Pakistan</li>
+        <li onclick="openCountry('')">
+            <img src="https://flagcdn.com/w20/gb.png" alt=""> United Kingdom</li>
+        <li onclick="openCountry('')">
+            <img src="https://flagcdn.com/w20/us.png" alt=""> United States</li>
+        <li onclick="openCountry('')">
+            <img src="https://flagcdn.com/w20/ae.png" alt=""> United Arab Emirates</li>
+        <li onclick="openCountry('')">
+            <img src="https://flagcdn.com/w20/gl.png" alt=""> Global</li>
+      </ul>
+    </div>
+  </div>
+  <script>
+    //Function to open the selected country page
+    function openCountry(page){
+        window.location.href = page;
+    }
+  </script>
+  
+</body>
+</html>
